@@ -1,0 +1,26 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: taskflow-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/taskflow}
+    username: ${DB_USERNAME:taskflow}
+    password: ${DB_PASSWORD:taskflow}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  jwt:
+    # Replace this development key with a long random secret in production.
+    secret: ${JWT_SECRET:VGhpc0lzQURldmVsb3BtZW50U2VjcmV0S2V5Rm9yVGFza0Zsb3dBcHBsaWNhdGlvbjEyMzQ1Njc4OTA=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origin: ${FRONTEND_URL:http://localhost:5173}
